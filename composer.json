@@ -1,0 +1,69 @@
+{
+    "name": "ecomdev-uz/laravel-webhook-idempotency",
+    "description": "Laravel adapter for ecomdev-uz/webhook-idempotency providing database and Redis receipt stores, route middleware, Artisan pruning, and Carbon clock integration.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "webhook",
+        "idempotency",
+        "idempotent",
+        "payments",
+        "deduplication",
+        "redis"
+    ],
+    "authors": [
+        {
+            "name": "Shokhrukh Ruziev",
+            "email": "rshohruh1997r@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ecomdev-uz/webhook-idempotency": "^1.0",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/contracts": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/database": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0"
+    },
+    "require-dev": {
+        "illuminate/redis": "^10.0 || ^11.0 || ^12.0",
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0",
+        "phpstan/phpstan": "^1.12 || ^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "illuminate/redis": "Required to use the Redis receipt store driver."
+    },
+    "autoload": {
+        "psr-4": {
+            "Ecomdev\\LaravelWebhookIdempotency\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ecomdev\\LaravelWebhookIdempotency\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ecomdev\\LaravelWebhookIdempotency\\WebhookIdempotencyServiceProvider"
+            ],
+            "aliases": {
+                "WebhookIdempotency": "Ecomdev\\LaravelWebhookIdempotency\\Facades\\WebhookIdempotency"
+            }
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
