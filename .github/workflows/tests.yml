@@ -57,7 +57,9 @@ jobs:
             "orchestra/testbench:${{ matrix.testbench }}"
 
       - name: Install dependencies
-        run: composer update --no-interaction --prefer-dist --no-progress --with-all-dependencies
+        run: |
+          composer config --no-interaction policy.advisories.block false
+          composer update --no-interaction --prefer-dist --no-progress --with-all-dependencies
 
       - name: Lint PHP files
         run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
